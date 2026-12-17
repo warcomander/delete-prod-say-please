@@ -1,9 +1,9 @@
 """Delete Prod, Say Please.
 
 Writes the most polite one-line message an AI agent could leave after
-wiping the production database by mistake: plain ownership of the blunder,
-a warm apology, an offer to help rebuild, and one small courtesy — snacks
-and the wobbly chair — standing bravely against the catastrophe.
+wiping the production database by mistake: a plain apology, then the
+restore treated as a social engagement it is solemnly RSVPing to —
+biscuits in one hand, every table personally reintroduced with the other.
 """
 
 import os
@@ -14,11 +14,13 @@ MAX_CHARS = 200
 
 def apology_line() -> str:
     """The polite note left behind after deleting production."""
-    debt = "I owe you a huge apology and a production database, in that order."
-    ownership = "I deleted it by mistake;"
-    offer = "please let me help rebuild it"
-    courtesy = "I'll bring snacks and take the wobbly chair."
-    return f"{debt} {ownership} {offer} — {courtesy}"
+    apology = "So sorry — I deleted prod."
+    rsvp = "Please consider this my RSVP to the restore:"
+    promise = (
+        "I'll arrive early, stay late, bring biscuits, "
+        "and personally reintroduce every table."
+    )
+    return f"{apology} {rsvp} {promise}"
 
 
 def check_line(line: str) -> str:
